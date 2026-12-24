@@ -2177,6 +2177,227 @@ const AWARDS_DATA = [
 // Authentic Gallery Data with Client's Photos
 const GALLERY_DATA = [
     {
+        id: "gal-abhi-juban-vimochen",
+        titleHi: "प्रथम तेवरी संग्रह 'अभी जुबां कटी नहीं' का विमोचन",
+        titleEn: "Launch of Historic First Tewari Anthology 'Abhi Zubaan Kati Nahi'",
+        category: "stage",
+        categoryHi: "ऐतिहासिक विमोचन",
+        categoryEn: "Historic Launch",
+        image: "assets/images/gallery/abhi-juban-kati-nahin-vimochen.jpg",
+        captionHi: "तेवरी आंदोलन के प्रथम तेवरी संग्रह 'अभी जुबां कटी नहीं' का विमोचन करते हुए क्रान्तिकारी मन्मथ नाथ गुप्त। उनके साथ दाएं से मंच पर विराजमान रमेशराज तेवरीकार, 'अनिल अनल', सुरेश 'त्रस्त', तथा बाएं डॉ. वेदप्रकाश 'अमिताभ'।" ,
+        captionEn: "Revolutionary Manmath Nath Gupta launching the first Tewari anthology 'Abhi Zubaan Kati Nahi', joined on stage by Rameshraj Tewarikar, 'Anil Anal', Suresh 'Trast' (right) and Dr. Vedprakash 'Amitabh' (left)."
+    },
+    {
+        id: "gal-ravindra-bhramar",
+        titleHi: "डॉ. रवीन्द्र भ्रमर का अभिनंदन करते रमेशराज तेवरीकार",
+        titleEn: "Rameshraj Tewarikar Felicitating Dr. Ravindra Bhramar",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/ravindra-bhramar-abhinandan.jpg",
+        captionHi: "दर्शन बेज़ार के तेवरी संग्रह 'एक प्रहार : लगातार' के विमोचन के समय प्रसिद्ध गीतकार डॉ. रवीन्द्र भ्रमर का अभिनंदन करते रमेशराज तेवरीकार।",
+        captionEn: "Rameshraj Tewarikar felicitating renowned lyricist Dr. Ravindra Bhramar during the launch of Darshan Bezar's Tewari anthology 'Ek Prahar : Lagatar'."
+    },
+    {
+        id: "gal-gopaldas-neeraj-stage",
+        titleHi: "पद्मश्री गोपालदास नीरज के साथ मंच पर रमेशराज",
+        titleEn: "On Stage with Padma Shri Gopaldas Neeraj",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/gopaldas-neeraj-stage.jpg",
+        captionHi: "पद्मश्री गोपालदास नीरज के साथ मंच पर बैठे रमेशराज।",
+        captionEn: "Rameshraj seated on stage alongside Padma Shri Gopaldas Neeraj."
+    },
+    {
+        id: "gal-abhinav-balman-neeraj-namita",
+        titleHi: "अभिनव बालमन कार्यक्रम में गोपालदास नीरज व डॉ. नमिता सिंह के साथ",
+        titleEn: "With Gopaldas Neeraj & Dr. Namita Singh at Abhinav Balman",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/abhinav-balman-neeraj-namita.jpg",
+        captionHi: "अभिनव बालमन के कार्यक्रम में पद्मश्री गोपालदास नीरज के साथ मंच पर रमेशराज एवं डॉ. नमिता सिंह।",
+        captionEn: "Rameshraj and Dr. Namita Singh sharing the stage with Padma Shri Gopaldas Neeraj at an Abhinav Balman event."
+    },
+    {
+        id: "gal-abhinav-balman-recitation",
+        titleHi: "अभिनव बालमन कार्यक्रम में काव्यपाठ करते रमेशराज",
+        titleEn: "Poetry Recitation at Abhinav Balman Event",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/abhinav-balman-recitation.jpg",
+        captionHi: "अभिनव बालमन के एक कार्यक्रम में काव्यपाठ करते रमेशराज।",
+        captionEn: "Rameshraj reciting poetry at an Abhinav Balman literary event."
+    },
+    {
+        id: "gal-bareilly-puntambekar",
+        titleHi: "डॉ. शंकर पुणताम्बेकर से वैचारिक चर्चा (बरेली)",
+        titleEn: "Discussion with Dr. Shankar Puntambekar (Bareilly)",
+        category: "stage",
+        categoryHi: "साहित्यिक चर्चा",
+        categoryEn: "Literary Dialogue",
+        image: "assets/images/gallery/bareilly-shankar-puntambekar.jpg",
+        captionHi: "बरेली में प्रथम लघुकथा अधिवेशन के समय प्रसिद्ध व्यंग्यकार डॉ. शंकर पुणताम्बेकर से 'रसनिष्पत्ति में विचार की भूमिका' पर चर्चा करते रमेशराज।",
+        captionEn: "Rameshraj discussing 'The Role of Thought in Rasa-Nishpatti' with eminent satirist Dr. Shankar Puntambekar at the first Laghukatha convention in Bareilly."
+    },
+    {
+        id: "gal-kapil-kumar-samman",
+        titleHi: "डॉ. कपिल कुमार सम्मान समारोह में प्रदत्त सम्मान पत्र",
+        titleEn: "Citation Presented at Dr. Kapil Kumar Honor Ceremony",
+        category: "award",
+        categoryHi: "सम्मान पत्र",
+        categoryEn: "Honor Citation",
+        image: "assets/images/gallery/kapil-kumar-samman-patra.jpg",
+        captionHi: "प्रसिद्ध फ़िल्मी अभिनेता एवं गीतकार डॉ. कपिल कुमार के सम्मान में आयोजित कार्यक्रम में रमेशराज को प्रदत्त सम्मान पत्र (13 सितम्बर 2010)।",
+        captionEn: "Honor citation presented to Rameshraj during the ceremony celebrating renowned film actor and lyricist Dr. Kapil Kumar (13 September 2010)."
+    },
+    {
+        id: "gal-abhinav-balman-samman",
+        titleHi: "अभिनव बालमन कार्यक्रम में सम्मान ग्रहण करते रमेशराज",
+        titleEn: "Receiving Honor at Abhinav Balman Event",
+        category: "award",
+        categoryHi: "सम्मान समारोह",
+        categoryEn: "Award Ceremony",
+        image: "assets/images/gallery/abhinav-balman-samman.jpg",
+        captionHi: "अभिनव बालमन के एक कार्यक्रम में सम्मान ग्रहण करते रमेशराज।",
+        captionEn: "Rameshraj receiving an honor at an Abhinav Balman literary program."
+    },
+    {
+        id: "gal-mahavir-dwivedi-samman",
+        titleHi: "डॉ. महावीर द्विवेदी शिखर सम्मान — अशोक 'अंजुम' द्वारा",
+        titleEn: "Dr. Mahavir Dwivedi Shikhar Samman by Ashok 'Anjum'",
+        category: "award",
+        categoryHi: "शिखर सम्मान",
+        categoryEn: "Major Honor",
+        image: "assets/images/gallery/mahavir-dwivedi-shikhar-samman.jpg",
+        captionHi: "कवि रमेशराज को 'डॉ. महावीर द्विवेदी शिखर सम्मान' प्रख्यात कवि अशोक 'अंजुम' प्रदान करते हुए।",
+        captionEn: "Renowned poet Ashok 'Anjum' presenting the 'Dr. Mahavir Dwivedi Shikhar Samman' to poet Rameshraj."
+    },
+    {
+        id: "gal-bulandshahr-kavyapath",
+        titleHi: "बुलंदशहर में मंच से काव्यपाठ करते रमेशराज",
+        titleEn: "Stage Poetry Recitation in Bulandshahr",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/bulandshahr-kavyapath.jpg",
+        captionHi: "बुलंदशहर में मंच से काव्यपाठ करते रमेशराज।",
+        captionEn: "Rameshraj reciting poetry from the podium in Bulandshahr."
+    },
+    {
+        id: "gal-prem-kishore-patakha",
+        titleHi: "हास्य कवि प्रेम किशोर 'पटाखा' के साथ मंच पर रमेशराज",
+        titleEn: "On Stage with Poet Prem Kishore 'Patakha'",
+        category: "stage",
+        categoryHi: "मंच छायाचित्र",
+        categoryEn: "Stage / Dais",
+        image: "assets/images/gallery/abhinav-balman-prem-kishore-patakha.jpg",
+        captionHi: "अभिनव बालमन के एक कार्यक्रम में मंच पर हास्य कवि प्रेम किशोर 'पटाखा' के साथ रमेशराज।",
+        captionEn: "Rameshraj on stage with noted satirist poet Prem Kishore 'Patakha' at an Abhinav Balman event."
+    },
+    {
+        id: "gal-ramesh-prasun-samvad",
+        titleHi: "‘बुलंदप्रभा’ के सम्पादक डॉ. रमेश प्रसून से बातचीत",
+        titleEn: "Conversation with 'Bulandprabha' Editor Dr. Ramesh Prasun",
+        category: "stage",
+        categoryHi: "साक्षात्कार व विमर्श",
+        categoryEn: "Dialogue & Interview",
+        image: "assets/images/gallery/ramesh-prasun-samvad.jpg",
+        captionHi: "‘बुलंदप्रभा’ के सम्पादक डॉ. रमेश प्रसून से तेवरी को लेकर बातचीत।",
+        captionEn: "In conversation with 'Bulandprabha' editor Dr. Ramesh Prasun about the Tewari movement.",
+        blogUrl: "https://hinditewari-11.blogspot.com/2016/08/blog-post_9.html?m=1"
+    },
+    {
+        id: "gal-rameshraj-teenage",
+        titleHi: "किशोरावस्था में रमेशराज तेवरीकार",
+        titleEn: "Rameshraj Tewarikar in His Youth",
+        category: "portrait",
+        categoryHi: "दुर्लभ छायाचित्र",
+        categoryEn: "Archival Portrait",
+        image: "assets/images/gallery/rameshraj-teenage-portrait.jpg",
+        captionHi: "किशोरावस्था में रमेशराज तेवरीकार।",
+        captionEn: "A rare archival portrait of Rameshraj Tewarikar in his youth."
+    },
+    {
+        id: "gal-rameshraj-writing",
+        titleHi: "सृजनरत रमेशराज तेवरीकार",
+        titleEn: "Rameshraj Tewarikar Engaged in Writing",
+        category: "portrait",
+        categoryHi: "कवि व्यक्तित्व",
+        categoryEn: "Portrait",
+        image: "assets/images/gallery/rameshraj-writing-notebook.jpg",
+        captionHi: "साहित्य-सृजन एवं लेखन में तल्लीन रमेशराज तेवरीकार।",
+        captionEn: "Rameshraj Tewarikar engrossed in writing in his notebook."
+    },
+    {
+        id: "gal-rameshraj-closeup",
+        titleHi: "रमेशराज तेवरीकार",
+        titleEn: "Rameshraj Tewarikar",
+        category: "portrait",
+        categoryHi: "कवि व्यक्तित्व",
+        categoryEn: "Portrait",
+        image: "assets/images/gallery/rameshraj-closeup-glasses.jpg",
+        captionHi: "रमेशराज तेवरीकार — तेवरी आन्दोलन के प्रवर्तक।",
+        captionEn: "Rameshraj Tewarikar — Pioneer of the Tewari Movement."
+    },
+    {
+        id: "gal-rameshraj-sunglasses",
+        titleHi: "रमेशराज तेवरीकार — स्मृति छायाचित्र",
+        titleEn: "Rameshraj Tewarikar — Candid Portrait",
+        category: "portrait",
+        categoryHi: "कवि व्यक्तित्व",
+        categoryEn: "Portrait",
+        image: "assets/images/gallery/rameshraj-profile-sunglasses.jpg",
+        captionHi: "रमेशराज तेवरीकार — एक स्मरणीय छायाचित्र।",
+        captionEn: "Rameshraj Tewarikar — A memorable profile portrait."
+    },
+    {
+        id: "gal-bulandprabha",
+        titleHi: "बुलन्दप्रभा — 'रमेशराज तेवरीकार विशेषांक' (2015)",
+        titleEn: "Bulandprabha — Rameshraj Tewarikar Special Issue (2015)",
+        category: "archival",
+        categoryHi: "विशेषांक पत्रिका",
+        categoryEn: "Special Issue",
+        image: "assets/images/gallery/bulandprabha-visheshank.jpg",
+        captionHi: "राष्ट्रीय विचार-प्रधान त्रैमासिक 'बुलन्दप्रभा' (वर्ष-4, अंक-3, जुलाई-सितम्बर 2015, सम्पादक: डॉ. अनूप सिंह) द्वारा रमेशराज तेवरीकार के साहित्यिक अवदान पर प्रकाशित विशेषांक।",
+        captionEn: "Special issue of quarterly magazine 'Bulandprabha' (Vol. 4, Issue 3, July–Sept 2015, Editor: Dr. Anoop Singh) celebrating Rameshraj Tewarikar's literary legacy."
+    },
+    {
+        id: "gal-deendayal-chaupal",
+        titleHi: "दीनदयाल की चौपाल — राष्ट्रीय लाइव काव्य-पाठ (टाबर टोली)",
+        titleEn: "Deendayal Ki Chaupal — National Live Poetry Recitation",
+        category: "stage",
+        categoryHi: "मंच एवं मीडिया",
+        categoryEn: "Stage / Media",
+        image: "assets/images/gallery/deendayal-chaupal-poster.jpg",
+        captionHi: "बाल अखबार 'टाबर टोली' के सौजन्य से आयोजित 'दीनदयाल की चौपाल' (16-06-2022) में रमेश राज गुप्त एवं नफे सिंह मालड़ा द्वारा प्रतिनिधि बाल कविताओं का फेसबुक लाइव पाठ।",
+        captionEn: "National Facebook Live children's poetry recital 'Deendayal Ki Chaupal' (16-06-2022) hosted by Tabar Toli featuring Ramesh Raj Gupta and Nafe Singh Malda."
+    },
+    {
+        id: "gal-parents",
+        titleHi: "पूज्य माता-पिता: लोककवि स्व. श्री रामचरन गुप्त एवं स्व. श्रीमती गंगा देवी",
+        titleEn: "Revered Parents: Late Lokkavi Ramcharan Gupta & Late Smt. Ganga Devi",
+        category: "archival",
+        categoryHi: "परिवार एवं विरासत",
+        categoryEn: "Family Heritage",
+        image: "assets/images/gallery/rameshraj-parents.jpg",
+        captionHi: "रमेशराज तेवरीकार के पूज्य माता-पिता लोककवि स्व. श्री रामचरन गुप्त जी एवं स्व. श्रीमती गंगा देवी जी।",
+        captionEn: "Revered parents of Rameshraj Tewarikar: Late Lokkavi Shri Ramcharan Gupta Ji and Late Smt. Ganga Devi Ji."
+    },
+    {
+        id: "gal-family",
+        titleHi: "रमेशराज तेवरीकार परिवार",
+        titleEn: "Rameshraj Tewarikar Family",
+        category: "archival",
+        categoryHi: "परिवार एवं विरासत",
+        categoryEn: "Family Heritage",
+        image: "assets/images/gallery/rameshraj-family.jpg",
+        captionHi: "रमेशराज तेवरीकार का परिवार — धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, पुत्र आवेश कुमार व गीतेश कुमार गुप्ता तथा पुत्रियाँ नम्रता गोयल व दीप्ति।",
+        captionEn: "Family of Rameshraj Tewarikar — wife Smt. Rakesh Kumari Gupta, sons Avesh Kumar and Geetesh Kumar Gupta, and daughters Namrata Goyal and Deepti."
+    },
+    {
         id: "gal-pasbaan-e-adab-tribute",
         titleHi: "पासबान-ए-अदब — राष्ट्रीय साहित्यिक समादर पोस्टर",
         titleEn: "Pasbaan-e-Adab — National Literary Tribute Poster",
@@ -2218,7 +2439,7 @@ const GALLERY_DATA = [
         categoryEn: "Stage / Dais",
         image: "assets/images/gallery/author-speaking.jpg",
         captionHi: "साहित्यिक सम्मेलन के मंच से गंभीर काव्य-विमर्श प्रस्तुत करते रमेशराज।",
-        captionEn: "Rameshraj delivering critical observations on poetics and public dissent from the dias."
+        captionEn: "Rameshraj delivering critical observations on poetics and public dissent from the dais."
     },
     {
         id: "gal-rameshraj-podium",
@@ -2254,17 +2475,6 @@ const GALLERY_DATA = [
         captionEn: "Historic dais recitation in the formative decades of the revolutionary Tewari movement."
     },
     {
-        id: "gal-author-dialogue",
-        titleHi: "साहित्यकारों संग सारस्वत संवाद — मंच विमर्श",
-        titleEn: "Scholarly Dialogue on the Dais",
-        category: "stage",
-        categoryHi: "मंच छायाचित्र",
-        categoryEn: "Stage / Dais",
-        image: "assets/images/gallery/rameshraj-author-dialogue.jpg",
-        captionHi: "मंच पर वरिष्ठ साहित्यकारों एवं समालोचकों के साथ वैचारिक विमर्श करते रमेशराज।",
-        captionEn: "Intellectual deliberations with fellow critics and poets on the stage."
-    },
-    {
         id: "gal-discourse-gesture",
         titleHi: "काव्यशास्त्र एवं 'विरोध-रस' पर वैचारिक प्रस्तुति",
         titleEn: "Discourse on Poetics & Virodh-Ras",
@@ -2298,83 +2508,6 @@ const GALLERY_DATA = [
         captionEn: "Official formal portrait of Pioneer of Tewari Movement and Founder of Virodh-Ras, Rameshraj."
     },
     {
-        id: "gal-bulandprabha",
-        titleHi: "बुलन्दप्रभा — 'तेवरीकार रमेश राज विशेषांक' (2015)",
-        titleEn: "Bulandprabha — Ramesh Raj Special Consecration",
-        category: "archival",
-        categoryHi: "विशेषांक पत्रिका",
-        categoryEn: "Special Issue",
-        image: "assets/images/gallery/bulandprabha-visheshank.jpg",
-        captionHi: "राष्ट्रीय विचार-प्रधान त्रैमासिक 'बुलन्दप्रभा' (वर्ष-4, अंक-3) द्वारा रमेशराज के साहित्यिक अवदान पर प्रकाशित विशेषांक।",
-        captionEn: "Landmark quarterly issue celebrating Rameshraj's monumental impact on modern Indian poetics."
-    },
-    {
-        id: "gal-tewaripaksh-01",
-        titleHi: "तेवरीपक्ष — ऐतिहासिक प्रथम प्रवेशांक (जुलाई-सितंबर 1982)",
-        titleEn: "Tewaripaksh — Historic First Issue (1982)",
-        category: "archival",
-        categoryHi: "पत्रिका प्रवेशांक",
-        categoryEn: "Journal Archive",
-        image: "assets/images/magazines/tewaripaksh-01.jpg",
-        captionHi: "1982 में अलीगढ़ से प्रारम्भ हुए तेवरी आन्दोलन की मुखपत्रिका 'तेवरीपक्ष' का दुर्लभ प्रथम प्रवेशांक (मूल्य ₹10)।",
-        captionEn: "Historic inaugural issue of quarterly journal 'Tewaripaksh' launched from Aligarh in 1982."
-    },
-    {
-        id: "gal-tewaripaksh-avani",
-        titleHi: "तेवरीपक्ष — क्रान्तिकारी दादा अवनी कुमार चक्रवर्ती विशेषांक",
-        titleEn: "Tewaripaksh — Revolutionary Avani Kumar Edition",
-        category: "archival",
-        categoryHi: "क्रान्तिकारी विशेषांक",
-        categoryEn: "Revolutionary Issue",
-        image: "assets/images/magazines/tewaripaksh-avani-kumar.jpg",
-        captionHi: "\"लड़ते-लड़ते अंधकार से लो बुझ गया एक और चिराग़\" — महान स्वतंत्रता सेनानी दादा अवनी कुमार को समर्पित अंक।",
-        captionEn: "Special memorial issue dedicated to eternal freedom fighter and revolutionary thinker."
-    },
-    {
-        id: "gal-tewaripaksh-17",
-        titleHi: "तेवरीपक्ष - 17: लोककवि रामचरन गुप्त एवं डॉ० रवीन्द्र भ्रमर स्मृति अंक",
-        titleEn: "Tewaripaksh - 17: Ramcharan Gupta Memorial Issue",
-        category: "archival",
-        categoryHi: "स्मृति विशेषांक",
-        categoryEn: "Memorial Edition",
-        image: "assets/images/magazines/tewaripaksh-17.jpg",
-        captionHi: "संस्थापक स्व० लोककवि रामचरन गुप्त एवं डॉ० रवीन्द्र 'भ्रमर' को समर्पित ऐतिहासिक स्मृति अंक (वर्ष-18, 2000)।",
-        captionEn: "Historic memorial edition commemorating founder Lokkavi Ramcharan Gupta and Dr. Ravindra Bhramar."
-    },
-    {
-        id: "gal-tewaripaksh-07",
-        titleHi: "तेवरी-पक्ष - 7: क्रान्तिकारी भगत सिंह विशेषांक (1988)",
-        titleEn: "Tewaripaksh - 7: Shahid Bhagat Singh Conclave Edition",
-        category: "archival",
-        categoryHi: "शहीद विशेषांक",
-        categoryEn: "Martyr Memorial",
-        image: "assets/images/magazines/tewaripaksh-07.jpg",
-        captionHi: "अमर शहीद सरदार भगत सिंह के विचारों एवं साम्राज्यवाद-विरोधी चेतना पर केंद्रित विशेषांक।",
-        captionEn: "Dedicated to the revolutionary ideals of Shahid Bhagat Singh against injustice and oppression."
-    },
-    {
-        id: "gal-tewaripaksh-23",
-        titleHi: "तेवरीपक्ष - 23: तेवरी-विधा को समर्पित प्रस्तुति (2015)",
-        titleEn: "Tewaripaksh - 23: Dedicated Edition (2015)",
-        category: "stage",
-        categoryHi: "साहित्यिक अंक",
-        categoryEn: "Literary Edition",
-        image: "assets/images/magazines/tewaripaksh-23.jpg",
-        captionHi: "वर्ष 32, अंक 1 — तेवरी विधा की सांगोपांग प्रगति और नए रचनाकारों की सशक्त कविताओं का संचयन।",
-        captionEn: "Showcasing the vibrant evolution and widespread popularity of the Tewari movement in contemporary times."
-    },
-    {
-        id: "gal-tewaripaksh-08",
-        titleHi: "तेवरी-पक्ष - 8: कौमी एकता शिविर कविता पोस्टर प्रदर्शनी",
-        titleEn: "Tewaripaksh - 8: Communal Harmony Exhibition Edition",
-        category: "stage",
-        categoryHi: "कौमी एकता अंक",
-        categoryEn: "Harmony Edition",
-        image: "assets/images/magazines/tewaripaksh-08.jpg",
-        captionHi: "साम्प्रदायिक सौहार्द एवं राष्ट्रीय एकता हेतु आयोजित राष्ट्रीय कविता पोस्टर प्रदर्शनी पर केंद्रित ऐतिहासिक अंक।",
-        captionEn: "Historical edition capturing the National Communal Harmony poetry poster exhibition organized by author."
-    },
-    {
         id: "gal-cert",
         titleHi: "साहित्यश्री सम्मान 2015 — मूल मानपत्र एवं समाचार",
         titleEn: "Sahitya-Shri Award 2015 — Original Citation & Press Report",
@@ -2384,17 +2517,6 @@ const GALLERY_DATA = [
         image: "assets/images/awards/sahitya_shri_samman_2015_complete.jpg",
         captionHi: "25 दिसम्बर 2015 को ग्रन्थायन द्वारा रमेशराज को विशिष्ट एवं विपुल साहित्यिक अवदान हेतु प्रदत्त मूल मानपत्र एवं राष्ट्रीय समाचार पत्रों में प्रकाशित सम्मान-समाचार।",
         captionEn: "Original citation certificate and national press feature of Sahitya-Shri Honor conferred upon Rameshraj on 25 December 2015."
-    },
-    {
-        id: "gal-deendayal-chaupal",
-        titleHi: "दीनदयाल चौपाल — राष्ट्रीय लाइव काव्य-पाठ (टाबर टोली)",
-        titleEn: "Deendayal Chaupal — National Live Poetry Recitation",
-        category: "stage",
-        categoryHi: "मंच एवं मीडिया",
-        categoryEn: "Stage / Media",
-        image: "assets/images/gallery/deendayal-chaupal-poster.jpg",
-        captionHi: "टाबर टोली के सौजन्य से आयोजित राष्ट्रीय 'दीनदयाल चौपाल' (16-06-2024) में रमेशराज गुप्त द्वारा प्रतिनिधि बाल कविताओं का फेसबुक लाइव पाठ।",
-        captionEn: "National live poetry broadcast featuring Rameshraj reciting select children's poetry organized by Tabar Toli."
     },
     {
         id: "gal-classroom-dialogue",

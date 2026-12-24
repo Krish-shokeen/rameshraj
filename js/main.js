@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeroCounters();
     renderHomepageBookMarquees();
     renderGalleryMarquee();
+    renderTewaripakshPdfs();
     initHomepageMarquees();
     renderBooks();
     renderMasterBibliography();
@@ -21,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderGallery();
     renderVideos();
     renderFeaturedBooksPdfs();
-    renderTewaripakshPdfs();
     initDownloadCenter();
     renderPromotionalWorksPills();
     initDirectWorkRouting();
@@ -199,6 +199,7 @@ function updatePageLanguage() {
     renderHeroSlider();
     renderHomepageBookMarquees();
     renderGalleryMarquee();
+    renderTewaripakshPdfs();
     initHomepageMarquees();
     renderBooks();
     renderMasterBibliography();
@@ -207,7 +208,6 @@ function updatePageLanguage() {
     renderGallery();
     renderVideos();
     renderFeaturedBooksPdfs();
-    renderTewaripakshPdfs();
     renderDownloadCenterGrid();
     renderPromotionalWorksPills();
     renderPodcastPlayer();
@@ -835,7 +835,7 @@ function renderTewaripakshPdfs() {
         const type = currentLang === 'hi' ? item.typeHi : item.typeEn;
 
         return `
-            <div class="magazine-pdf-card" id="card-${item.id}">
+            <div class="magazine-pdf-card tewaripaksh-marquee-card" id="card-${item.id}">
                 <div class="magazine-pdf-cover-wrap" onclick="openLightbox('${item.coverImage}', '${title.replace(/'/g, "\\'")}')" title="${currentLang === 'hi' ? 'कवर बड़ा देखें' : 'View Full Cover'}">
                     <img src="${item.coverImage}" alt="${title}" loading="lazy" class="magazine-pdf-cover">
                     <span class="magazine-pdf-badge"><i class="fas fa-file-pdf"></i> ${type}</span>
@@ -1204,13 +1204,13 @@ function renderDownloadCenterGrid() {
         return;
     }
 
-    grid.innerHTML = items.map(item => {
+    const renderDownloadCard = (item) => {
         const title = currentLang === 'hi' ? item.titleHi : item.titleEn;
         const type = currentLang === 'hi' ? item.typeHi : item.typeEn;
         const badgeColor = item.category === 'tewari' ? 'rgba(234, 88, 12, 0.9)' : (item.category === 'research' ? 'rgba(37, 99, 235, 0.9)' : 'rgba(15, 23, 42, 0.9)');
 
         return `
-            <div class="download-center-card" id="card-${item.id}">
+            <div class="download-center-card${item.isMagazine ? ' download-mag-scroll-card' : ''}" id="card-${item.id}">
                 <div class="download-card-cover-wrap" onclick="openLightbox('${item.coverImage}', '${title.replace(/'/g, "\\'")}')" title="${currentLang === 'hi' ? 'कवर बड़ा देखें' : 'View Full Cover'}">
                     <img src="${item.coverImage}" alt="${title}" loading="lazy">
                     <span class="download-card-badge" style="background: ${badgeColor};">
@@ -1237,7 +1237,26 @@ function renderDownloadCenterGrid() {
                 </div>
             </div>
         `;
-    }).join('');
+    };
+
+    const bookItems = items.filter(item => !item.isMagazine);
+    const magItems = items.filter(item => item.isMagazine);
+
+    let html = bookItems.map(renderDownloadCard).join('');
+    if (magItems.length > 0) {
+        html += `
+            <div class="download-tewaripaksh-wrap">
+                <div class="download-tewaripaksh-head">
+                    <i class="fas fa-newspaper"></i>
+                    <span>${currentLang === 'hi' ? "'तेवरीपक्ष' पत्रिका ई-अंक (स्क्रॉल करें)" : "'Tewaripaksh' E-Issues (Scroll Horizontally)"}</span>
+                </div>
+                <div class="download-tewaripaksh-scroll-row">
+                    ${magItems.map(renderDownloadCard).join('')}
+                </div>
+            </div>
+        `;
+    }
+    grid.innerHTML = html;
 }
 
 function copyCitationForBook(title, year, type) {
@@ -2150,6 +2169,7 @@ function renderFullGalleryModal() {
                         <div class="full-gallery-info">
                             <h4>${title}</h4>
                             <p>${caption}</p>
+                            ${item.blogUrl ? `<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" class="gallery-blog-link" onclick="event.stopPropagation();"><i class="fab fa-blogger-b"></i> <span>${currentLang === 'hi' ? 'लेख पढ़ें ↗' : 'Read Post ↗'}</span></a>` : ''}
                         </div>
                     </div>
                 `;
@@ -2682,22 +2702,28 @@ function renderGalleryMarquee() {
     const galleryItems = (typeof GALLERY_DATA !== 'undefined' ? GALLERY_DATA : (typeof window !== 'undefined' ? window.GALLERY_DATA : null));
     if (!track || !galleryItems) return;
 
-    const zoomText = currentLang === 'hi' ? '» बड़ा देखें' : '» Zoom';
+    const zoomText = currentLang === 'hi' ? 'बड़ा देखें' : 'Zoom';
+    const blogText = currentLang === 'hi' ? 'लेख पढ़ें ↗' : 'Read Post ↗';
 
     track.innerHTML = galleryItems.map(item => {
         const title = currentLang === 'hi' ? item.titleHi : item.titleEn;
+        const caption = currentLang === 'hi' ? (item.captionHi || title) : (item.captionEn || title);
         const escapedTitle = title.replace(/'/g, "\\'");
+        const escapedLightbox = caption.replace(/'/g, "\\'");
 
         return `
             <article class="home-book-card home-gallery-card">
-                <div class="home-book-card-cover" onclick="openLightbox('${item.image}', '${escapedTitle}')" title="${title}">
+                <div class="home-book-card-cover" onclick="openLightbox('${item.image}', '${escapedLightbox}')" title="${title}">
                     <img src="${item.image}" alt="${title}" loading="lazy" onerror="this.src='assets/images/author-portrait-formal.jpg'">
                 </div>
-                <div class="home-book-card-caption">
-                    <span class="home-book-card-title" title="${title}">${title}</span>
-                    <button type="button" class="home-book-card-btn" onclick="openLightbox('${item.image}', '${escapedTitle}')">
-                        <i class="fas fa-search-plus"></i> <span>${zoomText}</span>
-                    </button>
+                <div class="home-book-card-caption home-gallery-card-caption">
+                    <span class="home-gallery-caption-text" title="${caption}">${caption}</span>
+                    <div class="home-gallery-card-actions">
+                        <button type="button" class="home-book-card-btn" onclick="openLightbox('${item.image}', '${escapedLightbox}')">
+                            <i class="fas fa-search-plus"></i> <span>${zoomText}</span>
+                        </button>
+                        ${item.blogUrl ? `<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" class="gallery-blog-link"><i class="fab fa-blogger-b"></i> <span>${blogText}</span></a>` : ''}
+                    </div>
                 </div>
             </article>
         `;
