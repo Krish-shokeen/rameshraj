@@ -2354,6 +2354,17 @@ const GALLERY_DATA = [
         captionEn: "Rameshraj Tewarikar — A memorable profile portrait."
     },
     {
+        id: "gal-rameshraj-senior-closeup",
+        titleHi: "रमेशराज तेवरीकार — व्यक्तिचित्र",
+        titleEn: "Rameshraj Tewarikar — Senior Portrait",
+        category: "portrait",
+        categoryHi: "कवि व्यक्तित्व",
+        categoryEn: "Portrait",
+        image: "assets/images/gallery/rameshraj-senior-closeup.jpg",
+        captionHi: "वरिष्ठ साहित्यकार एवं तेवरी आन्दोलन के प्रवर्तक रमेशराज तेवरीकार।",
+        captionEn: "Eminent Hindi litterateur and pioneer of the Tewari Movement, Rameshraj Tewarikar."
+    },
+    {
         id: "gal-bulandprabha",
         titleHi: "बुलन्दप्रभा — 'रमेशराज तेवरीकार विशेषांक' (2015)",
         titleEn: "Bulandprabha — Rameshraj Tewarikar Special Issue (2015)",
@@ -2394,8 +2405,8 @@ const GALLERY_DATA = [
         categoryHi: "परिवार एवं विरासत",
         categoryEn: "Family Heritage",
         image: "assets/images/gallery/rameshraj-family.jpg",
-        captionHi: "रमेशराज तेवरीकार का परिवार — धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, पुत्र आवेश कुमार व गीतेश कुमार गुप्ता तथा पुत्रियाँ नम्रता गोयल व दीप्ति।",
-        captionEn: "Family of Rameshraj Tewarikar — wife Smt. Rakesh Kumari Gupta, sons Avesh Kumar and Geetesh Kumar Gupta, and daughters Namrata Goyal and Deepti."
+        captionHi: "रमेशराज तेवरीकार का परिवार — धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, पुत्र आवेश कुमार व गीतेश कुमार गुप्ता तथा पुत्रियाँ नम्रता गोयल व कविता गुप्ता।",
+        captionEn: "Family of Rameshraj Tewarikar — wife Smt. Rakesh Kumari Gupta, sons Avesh Kumar and Geetesh Kumar Gupta, and daughters Namrata Goyal and Kavita Gupta."
     },
     {
         id: "gal-pasbaan-e-adab-tribute",
