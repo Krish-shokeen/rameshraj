@@ -1408,12 +1408,9 @@ async function renderTestimonials() {
                         <span>${title}</span>
                     </div>
                 </div>
-                ${isUser ? `
+                ${isUser && item.date ? `
                     <div class="comment-card-actions">
-                        <span style="font-size: 0.75rem; color: #94a3b8;"><i class="far fa-clock"></i> ${item.date || ''}</span>
-                        <button type="button" class="btn-delete-comment" onclick="deleteReaderComment('${itemId}')" title="${currentLang === 'hi' ? 'यह अवांछनीय टिप्पणी हटाएं (Admin PIN)' : 'Delete comment (Admin PIN)'}">
-                            <i class="fas fa-trash-alt"></i> <span>${currentLang === 'hi' ? 'टिप्पणी हटाएं' : 'Delete'}</span>
-                        </button>
+                        <span style="font-size: 0.75rem; color: #94a3b8;"><i class="far fa-clock"></i> ${item.date}</span>
                     </div>
                 ` : ''}
             </div>
