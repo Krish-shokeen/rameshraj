@@ -107,31 +107,23 @@
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=3.4">
-    <link rel="stylesheet" href="css/components.css?v=3.4">
+    <link rel="stylesheet" href="css/style.css?v=3.5">
+    <link rel="stylesheet" href="css/components.css?v=3.5">
 </head>
 <body>
 
-    <!-- ====================================================================
-         HEADER & NAVIGATION (चौड़ी सफ़ेद पट्टी - हस्तलिखित स्केच अनुसार)
-         ==================================================================== -->
-    <header class="site-header" id="siteHeader">
-        <!-- Broad White Primary Header Bar -->
-        <div class="header-top-bar">
-            <div class="container header-top-container">
-                <!-- Left: Author Brand Header as Sketched & Requested -->
-                <div class="header-brand-col">
-                    <a href="#home" class="brand-main-logo" title="रमेशराज तेवरीकार का साहित्य-संसार">
-                        <span class="brand-main-title">
-                            <span class="brand-title-primary" data-hi="रमेशराज तेवरीकार" data-en="Rameshraj Tewarikar">रमेशराज तेवरीकार</span>
-                            <span class="brand-title-sub" data-hi="का साहित्य-संसार" data-en="Literary Universe">का साहित्य-संसार</span>
-                        </span>
-                    </a>
-                </div>
+    <!-- Anchor for #home smooth scrolling -->
+    <div id="home"></div>
 
-                <!-- Right / Actions Group: Download Center + Blogger + Share + Lang + Hamburger -->
-                <div class="header-actions-col">
-                    <!-- Central Direct Download Badge (Google AI Recommendation 2) -->
+    <!-- ====================================================================
+         UNIFIED WIDE HEADER (ऊपर चिन्ह + पूरे पृष्ठ पर मोटे अक्षरों में शीर्षक)
+         ==================================================================== -->
+    <header class="site-header site-header-unified" id="siteHeader">
+        <div class="header-top-bar header-unified-bar">
+            <div class="container header-unified-container">
+                <!-- Top Action Row: Icons neatly aligned at the top -->
+                <div class="header-actions-col header-unified-actions">
+                    <!-- Central Direct Download Badge (Desktop) -->
                     <a href="#download-center" class="sketch-download-badge" title="केंद्रीय डाउनलोड केंद्र / E-Library">
                         <span class="sketch-download-title" data-hi="डाउनलोड केंद्र" data-en="E-Library">डाउनलोड केंद्र</span>
                         <span class="sketch-download-icon-wrap">
@@ -139,15 +131,15 @@
                         </span>
                     </a>
 
-                    <!-- Blogger Badge: 'ब्लॉग ग्रंथालय' directly above the Blogger [B] icon -->
-                    <a href="https://www.blogger.com/profile/10299195093677463730" target="_blank" rel="noopener noreferrer" class="sketch-blogger-badge" title="ब्लॉग ग्रंथालय (39+ साहित्यिक मंच)">
+                    <!-- Blogger Badge (Desktop) -->
+                    <a href="https://www.blogger.com/profile/10299195093677463730" target="_blank" rel="noopener noreferrer" class="sketch-blogger-badge" title="ब्लॉग ग्रंथालय (32+ साहित्यिक मंच)">
                         <span class="sketch-blogger-title" data-hi="ब्लॉग ग्रंथालय" data-en="Blog Granthalaya">ब्लॉग ग्रंथालय</span>
                         <span class="sketch-blogger-icon-wrap">
                             <i class="fab fa-blogger-b"></i>
                         </span>
                     </a>
 
-                    <!-- Share Button (<i class="fas fa-share-alt"></i> शेयर) -->
+                    <!-- Share Button -->
                     <button class="sketch-share-btn" onclick="openShareModal(event)" title="वेबसाइट साझा करें / Share Website" aria-label="शेयर">
                         <i class="fas fa-share-alt"></i>
                         <span data-hi="शेयर" data-en="Share">शेयर</span>
@@ -162,6 +154,13 @@
                     <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
                         <i class="fas fa-bars"></i>
                     </button>
+                </div>
+
+                <!-- Full-Width Bold Brand Title (Single Black Color, Across Entire Page) -->
+                <div class="header-brand-col header-unified-brand">
+                    <a href="#home" class="brand-main-logo brand-unified-logo" title="रमेशराज तेवरीकार का साहित्य-संसार">
+                        <h1 class="brand-unified-title" data-hi="रमेशराज तेवरीकार का साहित्य-संसार" data-en="Rameshraj Tewarikar's Literary Universe">रमेशराज तेवरीकार का साहित्य-संसार</h1>
+                    </a>
                 </div>
             </div>
         </div>
@@ -209,22 +208,7 @@
     </header>
     <div class="nav-backdrop" id="navBackdrop"></div>
 
-    <!-- ====================================================================
-         HERO SECTION: AUTHOR TITLE BANNER (रमेशराज तेवरीकार का साहित्य-संसार)
-         ==================================================================== -->
-    <section class="hero-landing-section" id="home">
-        <div class="hero-collage-wrapper">
-            <div class="container hero-collage-container">
-                <div class="hero-collage-card hero-banner-card">
-                    <img src="assets/images/author-title-banner.png" 
-                         alt="रमेशराज तेवरीकार का साहित्य-संसार" 
-                         class="hero-collage-img hero-banner-img" 
-                         loading="eager" 
-                         fetchpriority="high">
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- (Duplicate hero maroon banner removed per client request — full bold title now spans the unified wide header above.) -->
 
     <!-- ====================================================================
          ABOUT THE AUTHOR (परिचय - लेखक द्वारा दिया गया सम्पूर्ण प्रामाणिक परिचय)
@@ -282,17 +266,11 @@
                         <div class="parichay-family-img-wrap">
                             <img src="assets/images/gallery/rameshraj-parents.jpg" alt="रमेशराज तेवरीकार के पूज्य माता-पिता लोककवि स्व. श्री रामचरन गुप्त जी एवं स्व. श्रीमती गंगा देवी जी" loading="lazy">
                         </div>
-                        <figcaption class="parichay-family-caption" data-hi="रमेशराज तेवरीकार के पूज्य माता-पिता लोककवि स्व. श्री रामचरन गुप्त जी एवं स्व. श्रीमती गंगा देवी जी" data-en="Revered parents of Rameshraj Tewarikar: Late Lokkavi Shri Ramcharan Gupta Ji and Late Smt. Ganga Devi Ji">
-                            रमेशराज तेवरीकार के पूज्य माता-पिता लोककवि स्व. श्री रामचरन गुप्त जी एवं स्व. श्रीमती गंगा देवी जी
-                        </figcaption>
                     </figure>
                     <figure class="parichay-family-card" onclick="openLightbox('assets/images/gallery/rameshraj-family.jpg', 'रमेशराज तेवरीकार परिवार — 1. रमेशराज तेवरीकार, 2. धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, 3. पुत्र आवेश कुमार, 4. पुत्री नम्रता गोयल, 5. पुत्र गीतेश कुमार गुप्ता, 6. पुत्री कविता गुप्ता')">
                         <div class="parichay-family-img-wrap">
                             <img src="assets/images/gallery/rameshraj-family.jpg" alt="रमेशराज तेवरीकार परिवार" loading="lazy">
                         </div>
-                        <figcaption class="parichay-family-caption" data-hi="रमेशराज तेवरीकार परिवार (1. रमेशराज तेवरीकार, 2. धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, 3. पुत्र आवेश कुमार, 4. पुत्री नम्रता गोयल, 5. पुत्र गीतेश कुमार गुप्ता, 6. पुत्री कविता गुप्ता)" data-en="Family of Rameshraj Tewarikar (1. Rameshraj Tewarikar, 2. Wife Smt. Rakesh Kumari Gupta, 3. Son Avesh Kumar, 4. Daughter Namrata Goyal, 5. Son Geetesh Kumar Gupta, 6. Daughter Kavita Gupta)">
-                            रमेशराज तेवरीकार परिवार (1. रमेशराज तेवरीकार, 2. धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, 3. पुत्र आवेश कुमार, 4. पुत्री नम्रता गोयल, 5. पुत्र गीतेश कुमार गुप्ता, 6. पुत्री कविता गुप्ता)
-                        </figcaption>
                     </figure>
                 </div>
             </div>
