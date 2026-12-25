@@ -7785,8 +7785,12 @@ body {
     line-height: 1.24;
     letter-spacing: 0.3px;
     text-align: center;
-    white-space: normal;
-    word-break: keep-all;
+}
+
+.brand-unified-line {
+    display: block;
+    color: #000000 !important;
+    font-weight: 900;
 }
 
 /* Remove extra top offset on #about since header is no longer fixed */
@@ -7851,11 +7855,16 @@ body {
     }
 
     .brand-unified-title {
-        font-size: clamp(1.06rem, 4.75vw, 1.48rem) !important;
-        line-height: 1.25 !important;
+        font-size: clamp(1.22rem, 5.4vw, 1.68rem) !important;
+        line-height: 1.22 !important;
         font-weight: 900 !important;
         color: #000000 !important;
         padding: 0 !important;
+    }
+
+    .brand-unified-line {
+        display: block;
+        white-space: nowrap;
     }
 
     /* Sleek 2x2 action grid inside the dark mobile menu drawer */
