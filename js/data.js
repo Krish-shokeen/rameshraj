@@ -2416,7 +2416,7 @@ const GALLERY_DATA = [
         category: "archival",
         categoryHi: "परिवार एवं विरासत",
         categoryEn: "Family Heritage",
-        image: "assets/images/gallery/rameshraj-family.jpg",
+        image: "assets/images/gallery/rameshraj-family.jpg?v=4.2",
         captionHi: "रमेशराज तेवरीकार का परिवार — धर्मपत्नी श्रीमती राकेश कुमारी गुप्ता, पुत्र आवेश कुमार व गीतेश कुमार गुप्ता तथा पुत्रियाँ नम्रता गोयल व कविता गुप्ता।",
         captionEn: "Family of Rameshraj Tewarikar — wife Smt. Rakesh Kumari Gupta, sons Avesh Kumar and Geetesh Kumar Gupta, and daughters Namrata Goyal and Kavita Gupta."
     },
