@@ -8189,6 +8189,16 @@ body {
 
     .site-footer .footer-visitor-badge strong {
         color: #1c1917 !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 0 0 0.25rem !important;
+        box-shadow: none !important;
+        font-weight: 800 !important;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .site-footer .footer-visitor-badge.live-badge strong {
+        color: #047857 !important;
     }
 }
 
