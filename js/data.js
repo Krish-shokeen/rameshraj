@@ -2366,14 +2366,15 @@ const GALLERY_DATA = [
     },
     {
         id: "gal-rameshraj-library-dialogue",
-        titleHi: "साहित्यिक संवाद — रमेशराज तेवरीकार",
-        titleEn: "Literary Dialogue — Rameshraj Tewarikar",
-        category: "portrait",
-        categoryHi: "साहित्यिक संवाद",
-        categoryEn: "Literary Dialogue",
+        titleHi: "डॉ. मधुर नज़्मी की रमेशराज तेवरीकार से अनौपचारिक बातचीत",
+        titleEn: "Informal Conversation: Dr. Madhur Nazmi with Rameshraj Tewarikar",
+        category: "stage",
+        categoryHi: "साक्षात्कार व विमर्श",
+        categoryEn: "Dialogue & Interview",
         image: "assets/images/gallery/rameshraj-library-dialogue.jpg",
-        captionHi: "पुस्तकालय में आत्मीय साहित्यिक विमर्श करते रमेशराज तेवरीकार।",
-        captionEn: "Rameshraj Tewarikar engaged in a warm literary conversation in the library."
+        captionHi: "डॉ. मधुर नज़्मी की रमेशराज तेवरीकार से अनौपचारिक बातचीत — “तेवरी जन-जन की उस भाषा की अभिव्यक्ति है जो सारे भारतीयों की ज़ुबान है।”",
+        captionEn: "Informal conversation of Dr. Madhur Nazmi with Rameshraj Tewarikar — “Tewari is the expression of the people's language spoken by all Indians.”",
+        blogUrl: "https://hinditewari-12.blogspot.com/2016/04/blog-post_11.html?m=1"
     },
     {
         id: "gal-bulandprabha",

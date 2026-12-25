@@ -9,7 +9,8 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ADMIN_SECRET_PIN = process.env.ADMIN_SECRET_PIN || '8171';
+const ADMIN_SECRET_PIN = process.env.ADMIN_SECRET_PIN || '';
+const ALLOW_COMMENT_DELETE = process.env.ALLOW_COMMENT_DELETE === 'true';
 
 // Cloudinary Configuration
 cloudinary.config({
@@ -52,6 +53,8 @@ const commentSchema = new mongoose.Schema({
     comment: { type: String, required: true, trim: true },
     imageUrl: { type: String, default: '' },
     imagePublicId: { type: String, default: '' },
+    deleted: { type: Boolean, default: false },
+    deletedAt: { type: Date, default: null },
     date: { type: String, default: () => new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' }) },
     createdAt: { type: Date, default: Date.now }
 });
@@ -106,10 +109,10 @@ app.post('/api/stats/hit', async (req, res) => {
     }
 });
 
-// 3. Comments: Get All (Newest first)
+// 3. Comments: Get All (Newest first — soft-deleted items hidden, up to 1000 preserved)
 app.get('/api/comments', async (req, res) => {
     try {
-        const comments = await Comment.find().sort({ createdAt: -1 }).limit(100);
+        const comments = await Comment.find({ deleted: { $ne: true } }).sort({ createdAt: -1 }).limit(1000);
         res.json({ success: true, comments });
     } catch (err) {
         console.error('Error fetching comments:', err);
@@ -168,30 +171,32 @@ app.post('/api/comments', upload.single('screenshot'), async (req, res) => {
     }
 });
 
-// 5. Comments: Delete comment (Admin moderation)
+// 5. Comments: Delete protection — disabled permanently by default so reader comments are never lost
 app.delete('/api/comments/:id', async (req, res) => {
     try {
+        if (!ALLOW_COMMENT_DELETE || !ADMIN_SECRET_PIN) {
+            return res.status(403).json({
+                success: false,
+                message: 'पाठकों की टिप्पणियाँ सुरक्षित रखी गई हैं और उन्हें डिलीट करने की अनुमति बंद है।'
+            });
+        }
+
         const pin = req.headers['x-admin-pin'] || req.body.pin || req.query.pin;
         if (pin !== ADMIN_SECRET_PIN) {
             return res.status(403).json({ success: false, message: 'अमान्य एडमिन पिन। आप टिप्पणी नहीं हटा सकते।' });
         }
 
-        const comment = await Comment.findById(req.params.id);
+        const comment = await Comment.findByIdAndUpdate(
+            req.params.id,
+            { $set: { deleted: true, deletedAt: new Date() } },
+            { new: true }
+        );
         if (!comment) {
             return res.status(404).json({ success: false, message: 'टिप्पणी नहीं मिली।' });
         }
 
-        // Delete image from Cloudinary if exists
-        if (comment.imagePublicId) {
-            try {
-                await cloudinary.uploader.destroy(comment.imagePublicId);
-            } catch (cErr) {
-                console.warn('Could not delete image from Cloudinary:', cErr.message);
-            }
-        }
-
-        await Comment.findByIdAndDelete(req.params.id);
-        res.json({ success: true, message: 'टिप्पणी सफलतापूर्वक हटा दी गई।' });
+        // Soft-delete only: keep record & Cloudinary image safely archived for recovery
+        res.json({ success: true, message: 'टिप्पणी आर्काइव में सुरक्षित हटा दी गई।' });
     } catch (err) {
         console.error('Error deleting comment:', err);
         res.status(500).json({ success: false, error: err.message });
@@ -300,6 +305,6 @@ app.listen(PORT, () => {
     console.log(` Rameshraj Tewarikar Portal Server Started!`);
     console.log(` URL: http://localhost:${PORT}`);
     console.log(` Connected to MongoDB Atlas & Cloudinary`);
-    console.log(` Admin Delete PIN: ${ADMIN_SECRET_PIN}`);
+    console.log(` Comment Delete Protection: ${ALLOW_COMMENT_DELETE ? 'SOFT-DELETE (PIN)' : 'LOCKED (Permanent)'}`);
     console.log(`===============================================`);
 });
