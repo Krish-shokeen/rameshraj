@@ -6617,6 +6617,159 @@
 }
 
 /* ==========================================================================
+   HISTORIC MILESTONE SPOTLIGHT (मन्मथ नाथ गुप्त जी — परिचय के बाद)
+   ========================================================================== */
+.parichay-historic-spotlight {
+    background: linear-gradient(180deg, #fffdf8 0%, #fff7ed 100%);
+    border: 2px solid #d97706;
+    border-radius: 16px;
+    padding: 2rem 2rem 1.75rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 30px rgba(124, 45, 18, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.parichay-historic-spotlight::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #7c2d12 0%, #d97706 50%, #7c2d12 100%);
+}
+
+.historic-spotlight-header {
+    text-align: center;
+    margin-bottom: 1.4rem;
+}
+
+.historic-spotlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, #7c2d12, #9a3412);
+    color: #fef3c7;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 3px 10px rgba(124, 45, 18, 0.2);
+}
+
+.historic-spotlight-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    color: #431407;
+    margin: 0.85rem 0 0;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.historic-spotlight-figure {
+    margin: 0 auto;
+    max-width: 900px;
+    cursor: pointer;
+}
+
+.historic-spotlight-img-wrap {
+    position: relative;
+    background: #1c1917;
+    border-radius: 12px;
+    padding: 10px;
+    border: 2px solid #eab308;
+    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.historic-spotlight-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.historic-spotlight-figure:hover .historic-spotlight-img-wrap img {
+    transform: scale(1.015);
+}
+
+.historic-zoom-pill {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fef3c7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(254, 243, 199, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.historic-spotlight-caption {
+    margin-top: 1.05rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.65;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 0.85rem 1.2rem;
+}
+
+.historic-spotlight-actions {
+    text-align: center;
+    margin-top: 1.1rem;
+}
+
+.historic-spotlight-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #9a3412, #ea580c);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.62rem 1.35rem;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(154, 52, 18, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.historic-spotlight-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(154, 52, 18, 0.35);
+}
+
+@media (max-width: 768px) {
+    .parichay-historic-spotlight {
+        padding: 1.25rem 1rem 1.25rem;
+    }
+    .historic-spotlight-img-wrap {
+        padding: 6px;
+    }
+    .historic-spotlight-caption {
+        font-size: 0.9rem;
+        padding: 0.7rem 0.85rem;
+    }
+}
+
+/* ==========================================================================
    PARENTS & FAMILY SHOWCASE (परिचय के उपरांत पूज्य माता-पिता एवं परिवार)
    ========================================================================== */
 .parichay-family-showcase {

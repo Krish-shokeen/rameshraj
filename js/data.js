@@ -2365,6 +2365,17 @@ const GALLERY_DATA = [
         captionEn: "Eminent Hindi litterateur and pioneer of the Tewari Movement, Rameshraj Tewarikar."
     },
     {
+        id: "gal-rameshraj-library-dialogue",
+        titleHi: "साहित्यिक संवाद — रमेशराज तेवरीकार",
+        titleEn: "Literary Dialogue — Rameshraj Tewarikar",
+        category: "portrait",
+        categoryHi: "साहित्यिक संवाद",
+        categoryEn: "Literary Dialogue",
+        image: "assets/images/gallery/rameshraj-library-dialogue.jpg",
+        captionHi: "पुस्तकालय में आत्मीय साहित्यिक विमर्श करते रमेशराज तेवरीकार।",
+        captionEn: "Rameshraj Tewarikar engaged in a warm literary conversation in the library."
+    },
+    {
         id: "gal-bulandprabha",
         titleHi: "बुलन्दप्रभा — 'रमेशराज तेवरीकार विशेषांक' (2015)",
         titleEn: "Bulandprabha — Rameshraj Tewarikar Special Issue (2015)",
