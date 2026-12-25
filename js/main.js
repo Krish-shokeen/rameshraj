@@ -163,23 +163,32 @@ function initNavigation() {
    LANGUAGE SWITCHER (HINDI / ENGLISH)
    -------------------------------------------------------------------------- */
 function initLanguageSwitcher() {
-    const langBtn = document.getElementById('langSwitchBtn');
-    if (!langBtn) return;
+    const langBtns = document.querySelectorAll('.js-lang-switch-btn, #langSwitchBtn');
+    if (!langBtns.length) return;
 
-    langBtn.addEventListener('click', () => {
-        currentLang = currentLang === 'hi' ? 'en' : 'hi';
-        updatePageLanguage();
-        showToast(currentLang === 'hi' ? 'भाषा: हिन्दी' : 'Language: English');
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentLang = currentLang === 'hi' ? 'en' : 'hi';
+            updatePageLanguage();
+            // Close mobile drawer if open so user immediately sees translated page
+            const navMenu = document.getElementById('navMenu');
+            const navBackdrop = document.getElementById('navBackdrop');
+            if (navMenu && navMenu.classList.contains('open')) {
+                navMenu.classList.remove('open');
+                if (navBackdrop) navBackdrop.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            showToast(currentLang === 'hi' ? 'भाषा: हिन्दी' : 'Language: English');
+        });
     });
 }
 
 function updatePageLanguage() {
-    const langBtn = document.getElementById('langSwitchBtn');
-    if (langBtn) {
-        langBtn.innerHTML = currentLang === 'hi' 
-            ? '<i class="fas fa-globe"></i> <span>English</span>' 
+    document.querySelectorAll('.js-lang-switch-btn, #langSwitchBtn').forEach(btn => {
+        btn.innerHTML = currentLang === 'hi'
+            ? '<i class="fas fa-globe"></i> <span>English</span>'
             : '<i class="fas fa-globe"></i> <span>हिन्दी</span>';
-    }
+    });
 
     // Update all elements with data-hi and data-en
     document.querySelectorAll('[data-hi]').forEach(el => {
@@ -1966,6 +1975,14 @@ window.openShareModal = function() {
     activeShareWork = null;
     const modal = document.getElementById('shareModal');
     if (!modal) return;
+
+    // Close mobile drawer if open so Share modal is cleanly visible
+    const navMenu = document.getElementById('navMenu');
+    const navBackdrop = document.getElementById('navBackdrop');
+    if (navMenu && navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        if (navBackdrop) navBackdrop.classList.remove('active');
+    }
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';

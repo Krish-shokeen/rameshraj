@@ -107,8 +107,8 @@
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=3.6">
-    <link rel="stylesheet" href="css/components.css?v=3.6">
+    <link rel="stylesheet" href="css/style.css?v=3.7">
+    <link rel="stylesheet" href="css/components.css?v=3.7">
 </head>
 <body>
 
@@ -146,7 +146,7 @@
                     </button>
 
                     <!-- Language Switcher -->
-                    <button class="lang-switch-btn" id="langSwitchBtn" title="Switch Language">
+                    <button class="lang-switch-btn js-lang-switch-btn" id="langSwitchBtn" title="Switch Language">
                         <i class="fas fa-globe"></i> <span>English</span>
                     </button>
 
@@ -190,16 +190,19 @@
                     <li><a href="#reviews" class="nav-link" data-hi="समीक्षा व टिप्पणियाँ" data-en="Reviews & Comments">समीक्षा व टिप्पणियाँ</a></li>
                     <li><a href="#contact" class="nav-link" data-hi="संपर्क" data-en="Contact">संपर्क</a></li>
                     <li class="nav-drawer-footer">
-                        <div class="drawer-action-btns">
-                            <a href="#download-center" class="btn btn-sm btn-drawer-download" style="flex: 1; justify-content: center; background: #2563eb; color: #ffffff; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: 0.82rem; text-decoration: none;">
+                        <div class="drawer-action-btns drawer-action-grid">
+                            <button type="button" class="btn btn-sm drawer-action-btn drawer-btn-share" onclick="openShareModal(event)">
+                                <i class="fas fa-share-alt"></i> <span data-hi="शेयर" data-en="Share">शेयर</span>
+                            </button>
+                            <button type="button" class="btn btn-sm drawer-action-btn drawer-btn-lang js-lang-switch-btn" id="langSwitchBtnDrawer" title="Switch Language">
+                                <i class="fas fa-globe"></i> <span>English</span>
+                            </button>
+                            <a href="#download-center" class="btn btn-sm drawer-action-btn drawer-btn-download">
                                 <i class="fas fa-file-download"></i> <span data-hi="डाउनलोड केंद्र" data-en="Download Center">डाउनलोड केंद्र</span>
                             </a>
-                            <a href="https://www.blogger.com/profile/10299195093677463730" target="_blank" rel="noopener noreferrer" class="btn btn-blogger btn-sm" style="flex: 1; justify-content: center;">
-                                <i class="fab fa-blogger-b"></i> <span>ब्लॉग ग्रंथालय</span>
+                            <a href="https://www.blogger.com/profile/10299195093677463730" target="_blank" rel="noopener noreferrer" class="btn btn-sm drawer-action-btn drawer-btn-blogger">
+                                <i class="fab fa-blogger-b"></i> <span data-hi="ब्लॉग ग्रंथालय" data-en="Blog Library">ब्लॉग ग्रंथालय</span>
                             </a>
-                            <button class="btn btn-share-header btn-sm" onclick="openShareModal(event)" style="flex: 0 0 auto; justify-content: center; padding: 7px 12px;">
-                                <i class="fas fa-share-alt"></i> <span>शेयर</span>
-                            </button>
                         </div>
                     </li>
                 </ul>
@@ -1410,7 +1413,7 @@
     </a>
 
     <!-- Scripts -->
-    <script src="js/data.js?v=3.3"></script>
-    <script src="js/main.js?v=3.3"></script>
+    <script src="js/data.js?v=3.7"></script>
+    <script src="js/main.js?v=3.7"></script>
 </body>
 </html>

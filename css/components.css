@@ -7781,51 +7781,108 @@ body {
     }
 
     .header-unified-bar {
-        padding: 0.55rem 0 0.85rem !important;
+        padding: 0.72rem 0 !important;
         border-bottom-width: 2.5px;
     }
 
+    /* Clean single-row mobile header: full bold title on left + 3-line menu icon on right */
     .header-unified-container {
-        gap: 0.5rem;
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.6rem !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+    }
+
+    .header-unified-brand {
+        order: 1;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+    }
+
+    .brand-unified-logo,
+    .brand-unified-title {
+        text-align: left !important;
     }
 
     .header-unified-actions {
-        gap: 0.45rem !important;
+        order: 2;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        gap: 0 !important;
         justify-content: flex-end !important;
     }
 
-    .header-unified-actions .sketch-share-btn {
-        width: auto !important;
-        height: 32px !important;
-        padding: 0 10px !important;
-        font-size: 0.78rem !important;
-    }
-
-    .header-unified-actions .sketch-share-btn span {
-        display: inline !important;
-    }
-
-    .header-unified-actions .lang-switch-btn {
-        height: 32px !important;
-        padding: 0 10px !important;
-        font-size: 0.78rem !important;
-        gap: 5px !important;
+    /* Move Share & Language buttons inside the 3-line menu drawer on mobile */
+    .header-unified-actions .sketch-share-btn,
+    .header-unified-actions .lang-switch-btn,
+    .header-unified-actions .sketch-blogger-badge,
+    .header-unified-actions .sketch-download-badge {
+        display: none !important;
     }
 
     .header-unified-actions .mobile-nav-toggle {
-        width: 34px !important;
-        height: 32px !important;
-        font-size: 1rem !important;
+        width: 40px !important;
+        height: 36px !important;
+        font-size: 1.15rem !important;
+        border-radius: 7px !important;
     }
 
     .brand-unified-title {
-        font-size: clamp(1.22rem, 5.4vw, 1.75rem) !important;
-        line-height: 1.28 !important;
+        font-size: clamp(1.06rem, 4.75vw, 1.48rem) !important;
+        line-height: 1.25 !important;
         font-weight: 900 !important;
         color: #000000 !important;
-        padding: 0.1rem 0.1rem;
+        padding: 0 !important;
+    }
+
+    /* Sleek 2x2 action grid inside the dark mobile menu drawer */
+    .drawer-action-btns.drawer-action-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.6rem !important;
+        width: 100%;
+    }
+
+    .drawer-action-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.42rem !important;
+        min-height: 40px !important;
+        padding: 0.5rem 0.6rem !important;
+        border-radius: 8px !important;
+        font-size: 0.84rem !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        cursor: pointer;
+        border: 1px solid transparent;
+        white-space: nowrap;
+    }
+
+    .drawer-btn-share {
+        background: #334155 !important;
+        color: #ffffff !important;
+        border-color: #475569 !important;
+    }
+
+    .drawer-btn-lang {
+        background: #fff7ed !important;
+        color: #c2410c !important;
+        border-color: #fdba74 !important;
+    }
+
+    .drawer-btn-download {
+        background: #2563eb !important;
+        color: #ffffff !important;
+    }
+
+    .drawer-btn-blogger {
+        background: #ea580c !important;
+        color: #ffffff !important;
     }
 
     .author-parichay-official {
