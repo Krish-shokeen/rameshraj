@@ -2925,7 +2925,8 @@ const FEATURED_BOOKS_PDF_DATA = [
         typeHi: "शोध-प्रबंध एवं PDF",
         typeEn: "Research Treatise & PDF",
         readUrl: "https://hinditewari-2.blogspot.com/?m=1",
-        downloadUrl: "https://hinditewari-2.blogspot.com/?m=1"
+        downloadUrl: "https://hinditewari-2.blogspot.com/?m=1",
+        hdUrl: "https://hinditewari-25.blogspot.com/2019/08/blog-post_38.html"
     },
     {
         id: "book-pdf-05",
@@ -3164,6 +3165,7 @@ const PROMOTIONAL_WORKS_DATA = [
         coverImage: "assets/images/books/virodh-ras.jpg",
         readUrl: "https://hinditewari-2.blogspot.com/?m=1",
         downloadUrl: "https://hinditewari-2.blogspot.com/?m=1",
+        hdUrl: "https://hinditewari-25.blogspot.com/2019/08/blog-post_38.html",
         targetSection: "virodh-ras",
         cardId: "card-book-pdf-04",
         descriptionHi: "आचार्य भरतमुनि के नाट्यशास्त्र के 9 रसों के पश्चात रमेशराज द्वारा प्रतिपादित 'विरोध-रस' (स्थायी भाव: आक्रोश) हिन्दी काव्यशास्त्र को विश्व साहित्य की मौलिक देन है। इसमें स्थायी भाव, आलम्बन, उद्दीपन, अनुभाव और संचारी भावों का पूर्ण शास्त्रीय निरूपण है।",

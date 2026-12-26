@@ -852,6 +852,10 @@ function renderTewaripakshPdfs() {
                 <div class="magazine-pdf-info">
                     <h4 class="magazine-pdf-title">${title}</h4>
                     <div class="magazine-pdf-actions">
+                        <button type="button" class="btn-pdf-read btn-hd-reader" onclick="openHdReader('${item.hdUrl || item.readUrl}', '${title.replace(/'/g, "\\'")}')" title="${currentLang === 'hi' ? 'साफ़ HD 1600px में पढ़ें' : 'Read in Crisp 1600px HD'}">
+                            <i class="fas fa-eye"></i>
+                            <span>${currentLang === 'hi' ? 'साफ़ HD में पढ़ें' : 'Read in HD'}</span>
+                        </button>
                         <a href="${item.readUrl}" target="_blank" rel="noopener noreferrer" class="btn-pdf-read">
                             <i class="fas fa-book-reader"></i>
                             <span>${currentLang === 'hi' ? 'ब्लॉग पर ई-अंक पढ़ें ↗' : 'Read Edition ↗'}</span>
@@ -1231,6 +1235,10 @@ function renderDownloadCenterGrid() {
                     <i class="fas fa-calendar-alt"></i> ${item.year || 'ऐतिहासिक संस्करण'}
                 </div>
                 <div class="download-card-actions">
+                    <button type="button" class="btn-dl-direct btn-hd-reader" onclick="openHdReader('${item.hdUrl || item.readUrl}', '${title.replace(/'/g, "\\'")}')" title="${currentLang === 'hi' ? 'साफ़ HD 1600px में पढ़ें (बिना धुंधले छोटे पन्नों के)' : 'Read in Crisp 1600px HD'}">
+                        <i class="fas fa-eye"></i>
+                        <span>${currentLang === 'hi' ? 'साफ़ HD में पढ़ें' : 'Read in Crisp HD'}</span>
+                    </button>
                     <a href="${item.downloadUrl || item.readUrl}" target="_blank" rel="noopener noreferrer" class="btn-dl-direct" title="${currentLang === 'hi' ? '1-क्लिक में डाउनलोड व पठन' : 'Direct Download & Read'}">
                         <i class="fas fa-file-download"></i>
                         <span>${currentLang === 'hi' ? 'PDF डाउनलोड / पढ़ें ↗' : 'Download / Read PDF ↗'}</span>
@@ -2200,7 +2208,243 @@ function closeAllModals() {
     closeAuthorFullBio();
     closeShareModal();
     closeFullGalleryModal();
+    if (typeof closeHdReader === 'function') closeHdReader();
 }
+
+/* --------------------------------------------------------------------------
+   BUILT-IN HD READER FOR BLOGGER SCANS (Upgrades /s320/ -> /s1600/ Live!)
+   -------------------------------------------------------------------------- */
+let hdReaderZoom = 100;
+let hdReaderContrast = true;
+let hdReaderPosts = [];
+let hdReaderJsonpCounter = 0;
+
+function upgradeBloggerImgToHd(url) {
+    if (!url) return '';
+    return url
+        .replace(/\/s\d+(?:-[a-z0-9]+)*\//gi, '/s1600/')
+        .replace(/\/w\d+-h\d+(?:-[a-z0-9]+)*\//gi, '/s1600/')
+        .replace(/=s\d+(?:-[a-z0-9]+)*/gi, '=s1600')
+        .replace(/=w\d+-h\d+(?:-[a-z0-9]+)*/gi, '=s1600');
+}
+
+function extractHdPagesFromHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html || '';
+    const pages = [];
+    const seen = new Set();
+
+    tmp.querySelectorAll('img').forEach(img => {
+        let src = img.getAttribute('src') || img.getAttribute('data-src') || '';
+        const parentA = img.closest('a');
+        if (parentA) {
+            const href = parentA.getAttribute('href') || '';
+            if (/(?:blogspot\.com|googleusercontent\.com).*\.(?:jpe?g|png|webp|gif)|\/s\d+\//i.test(href)) {
+                src = href;
+            }
+        }
+        src = upgradeBloggerImgToHd(src);
+        if (!src || src.startsWith('data:') || /\/s72-c\/|blogger_logo|favicon/i.test(src)) return;
+        if (!seen.has(src)) {
+            seen.add(src);
+            pages.push(src);
+        }
+    });
+
+    const plainText = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+    return { pages, plainText, html: tmp.innerHTML };
+}
+
+function renderHdPost(idx) {
+    const body = document.getElementById('hdReaderBody');
+    const titleEl = document.getElementById('hdReaderTitle');
+    const origLink = document.getElementById('hdReaderOriginalLink');
+    const issuesWrap = document.getElementById('hdReaderIssues');
+    if (!body || !hdReaderPosts[idx]) return;
+
+    const entry = hdReaderPosts[idx];
+    const postTitle = (entry.title && entry.title.$t) || 'साहित्यिक सामग्री';
+    const postContent = (entry.content && entry.content.$t) || '';
+    const postUrl = (entry.link || []).find(l => l.rel === 'alternate')?.href || '#';
+
+    if (titleEl) titleEl.textContent = postTitle;
+    if (origLink) origLink.href = postUrl;
+
+    if (issuesWrap) {
+        issuesWrap.querySelectorAll('.hd-issue-pill').forEach((btn, i) => {
+            btn.classList.toggle('active', i === idx);
+        });
+    }
+
+    const { pages, plainText, html } = extractHdPagesFromHtml(postContent);
+
+    if (pages.length > 0) {
+        body.innerHTML = `
+            <div class="hd-reader-meta-strip">
+                <i class="fas fa-check-circle"></i>
+                <span>${currentLang === 'hi'
+                    ? `कुल ${pages.length} साफ़ HD पन्ने (1600px रिज़ॉल्यूशन) • ज़ूम व गहरा-साफ़ मोड सक्रिय`
+                    : `${pages.length} crisp HD pages (1600px resolution) • Zoom & high-contrast enabled`}</span>
+            </div>
+            <div class="hd-pages-stack" id="hdPagesStack">
+                ${pages.map((src, i) => `
+                    <figure class="hd-page-card">
+                        <figcaption class="hd-page-label">${currentLang === 'hi' ? `पन्ना ${i + 1} / ${pages.length}` : `Page ${i + 1} / ${pages.length}`}</figcaption>
+                        <img src="${src}" alt="${postTitle} - Page ${i + 1}" class="hd-page-img" loading="${i < 2 ? 'eager' : 'lazy'}" style="width: ${hdReaderZoom}%;">
+                    </figure>
+                `).join('')}
+            </div>
+        `;
+    } else if (plainText.length > 20) {
+        body.innerHTML = `
+            <div class="hd-text-reader" id="hdTextReader" style="font-size: ${(hdReaderZoom / 100) * 1.15}rem;">
+                ${html}
+            </div>
+        `;
+    } else {
+        body.innerHTML = `
+            <div class="hd-reader-empty">
+                <i class="fas fa-book-open"></i>
+                <p>${currentLang === 'hi' ? 'इस पोस्ट में सीधे पढ़ने योग्य पन्ने नहीं मिले। कृपया मूल ब्लॉग खोलें।' : 'No readable pages found in this post. Please open the original blog.'}</p>
+                <a href="${postUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${currentLang === 'hi' ? 'मूल ब्लॉग खोलें ↗' : 'Open Original Blog ↗'}</a>
+            </div>
+        `;
+    }
+    body.scrollTop = 0;
+}
+
+window.openHdReader = function(blogUrl, fallbackTitle) {
+    const modal = document.getElementById('hdReaderModal');
+    const body = document.getElementById('hdReaderBody');
+    const titleEl = document.getElementById('hdReaderTitle');
+    const origLink = document.getElementById('hdReaderOriginalLink');
+    const issuesWrap = document.getElementById('hdReaderIssues');
+    if (!modal || !body) return;
+
+    hdReaderZoom = 100;
+    const zoomLabel = document.getElementById('hdZoomLabel');
+    if (zoomLabel) zoomLabel.textContent = '100%';
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (titleEl) titleEl.textContent = fallbackTitle || 'लोड हो रहा है...';
+    if (origLink) origLink.href = blogUrl;
+    if (issuesWrap) { issuesWrap.style.display = 'none'; issuesWrap.innerHTML = ''; }
+
+    body.innerHTML = `
+        <div class="hd-reader-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>${currentLang === 'hi' ? 'ब्लॉग से साफ़ HD (1600px) पन्ने लोड हो रहे हैं...' : 'Loading crisp HD (1600px) pages from Blogger...'}</p>
+        </div>
+    `;
+
+    let parsed;
+    try { parsed = new URL(blogUrl); } catch (e) {
+        body.innerHTML = `<div class="hd-reader-empty"><p>अमान्य लिंक।</p></div>`;
+        return;
+    }
+
+    const origin = parsed.origin;
+    const targetPath = parsed.pathname.replace(/\/$/, '');
+    const cbName = '__hdReaderCb_' + (++hdReaderJsonpCounter);
+    const script = document.createElement('script');
+
+    const cleanup = () => {
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+    };
+
+    const timer = setTimeout(() => {
+        cleanup();
+        body.innerHTML = `
+            <div class="hd-reader-empty">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>${currentLang === 'hi' ? 'लोड होने में समय लग रहा है। कृपया मूल ब्लॉग खोलें।' : 'Taking too long to load. Please open the original blog.'}</p>
+                <a href="${blogUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${currentLang === 'hi' ? 'मूल ब्लॉग खोलें ↗' : 'Open Original Blog ↗'}</a>
+            </div>
+        `;
+    }, 15000);
+
+    window[cbName] = function(data) {
+        clearTimeout(timer);
+        cleanup();
+        const entries = (data && data.feed && data.feed.entry) || [];
+        if (!entries.length) {
+            body.innerHTML = `
+                <div class="hd-reader-empty">
+                    <i class="fas fa-book-open"></i>
+                    <p>${currentLang === 'hi' ? 'कोई पोस्ट नहीं मिली। कृपया मूल ब्लॉग खोलें।' : 'No posts found. Please open the original blog.'}</p>
+                    <a href="${blogUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${currentLang === 'hi' ? 'मूल ब्लॉग खोलें ↗' : 'Open Original Blog ↗'}</a>
+                </div>
+            `;
+            return;
+        }
+
+        hdReaderPosts = entries;
+        let selectedIdx = 0;
+
+        if (targetPath && targetPath !== '') {
+            const foundIdx = entries.findIndex(e => {
+                const href = (e.link || []).find(l => l.rel === 'alternate')?.href || '';
+                return href.includes(targetPath);
+            });
+            if (foundIdx >= 0) selectedIdx = foundIdx;
+        }
+
+        if (issuesWrap && entries.length > 1) {
+            issuesWrap.style.display = 'flex';
+            issuesWrap.innerHTML = entries.map((e, i) => {
+                const t = ((e.title && e.title.$t) || `अंक ${i + 1}`).trim();
+                const shortT = t.length > 36 ? t.slice(0, 34) + '…' : t;
+                return `<button type="button" class="hd-issue-pill${i === selectedIdx ? ' active' : ''}" onclick="renderHdPost(${i})" title="${t.replace(/"/g, '&quot;')}">${shortT}</button>`;
+            }).join('');
+        }
+
+        renderHdPost(selectedIdx);
+    };
+
+    script.src = `${origin}/feeds/posts/default?alt=json-in-script&max-results=40&callback=${cbName}`;
+    script.onerror = function() {
+        clearTimeout(timer);
+        cleanup();
+        body.innerHTML = `
+            <div class="hd-reader-empty">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>${currentLang === 'hi' ? 'ब्लॉग फ़ीड लोड नहीं हो सकी। कृपया मूल ब्लॉग खोलें।' : 'Could not load blog feed. Please open the original blog.'}</p>
+                <a href="${blogUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${currentLang === 'hi' ? 'मूल ब्लॉग खोलें ↗' : 'Open Original Blog ↗'}</a>
+            </div>
+        `;
+    };
+    document.body.appendChild(script);
+};
+
+window.renderHdPost = renderHdPost;
+
+window.closeHdReader = function() {
+    const modal = document.getElementById('hdReaderModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+};
+
+window.adjustHdZoom = function(delta) {
+    hdReaderZoom = Math.min(220, Math.max(60, hdReaderZoom + delta));
+    const zoomLabel = document.getElementById('hdZoomLabel');
+    if (zoomLabel) zoomLabel.textContent = hdReaderZoom + '%';
+    document.querySelectorAll('#hdPagesStack .hd-page-img').forEach(img => {
+        img.style.width = hdReaderZoom + '%';
+    });
+    const textReader = document.getElementById('hdTextReader');
+    if (textReader) textReader.style.fontSize = ((hdReaderZoom / 100) * 1.15) + 'rem';
+};
+
+window.toggleHdContrast = function() {
+    hdReaderContrast = !hdReaderContrast;
+    const body = document.getElementById('hdReaderBody');
+    const btn = document.getElementById('hdContrastBtn');
+    if (body) body.classList.toggle('hd-high-contrast', hdReaderContrast);
+    if (btn) btn.classList.toggle('active', hdReaderContrast);
+};
 
 /* --------------------------------------------------------------------------
    ALL BOOKS & COMPLETE WORKS MODAL (58+ Works)
